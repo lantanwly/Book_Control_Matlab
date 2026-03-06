@@ -30,8 +30,18 @@ Q=[1 0;0 1];
 R=0.1;
 
 %%%系统初始化
-x0=[1;0];u0=2;
+xd=[1;0];
+d=size(xd,1);
+Ad=eye(d);
+x0=[0;0];u0=0;
 x=x0;u=u0;
+Xa=[x;xd];
+Aa=[A zeros(n,d);zeros(d,n) Ad];
+Ba=[B;zeros(d,1)];
+Ca=[eye(n) -eye(d)];
+Sa=Ca'*S*Ca;
+Qa=Ca'*Q*Ca;
+Ra=R;
 
 %%%记录过程变量
 %步数
@@ -44,15 +54,17 @@ u_history(:,1)=u;
 %控制区间
 N=k_steps;
 %计算反馈增益F
-[F]=f1_lqr_gain_new(A,B,Q,R,S);
+[F]=f1_lqr_gain_new(Aa,Ba,Qa,Ra,Sa);
 f=[1 1]; %P控制
 
 %%%开始循环
 for k=1:k_steps
 %更新输入
-u=-F*x;
+u=-F*Xa;
 %计算系统响应
 x=A*x+B*u;
+xd=Ad*xd;
+Xa=[x;xd];
 %记录对弈x
 x_history(:,k+1)=x;
 u_history(:,k)=u;
@@ -62,7 +74,7 @@ end
 subplot(2,1,1);
 for i=1:n
     plot(x_history(i,:));
-    hold;
+    hold; %视图保留和叠加
 end
 legend(num2str((1:n)','x %d'));
 xlim([1,k_steps]);
