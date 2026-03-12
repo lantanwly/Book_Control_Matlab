@@ -1,7 +1,7 @@
 %% 输入：系统矩阵 A，B； 权重矩阵 Q，R，S
 %% 输出：反馈增益矩阵 F
 
-function [F] = f1_lqr_gain_new(A, B, Q, R, S)
+function [F] = f1_lqr_gain_new(A, B, Q, R, S,N)
     %计算A的维度
     n=size(A,1);
     %计算u的维度
@@ -9,7 +9,7 @@ function [F] = f1_lqr_gain_new(A, B, Q, R, S)
     %终值代价矩阵
     P_terminal=S;
     %最大迭代次数
-    max_iterations=200;
+    max_iterations=N;
     %实际误差初始化
     difference=Inf;
     %误差阈值

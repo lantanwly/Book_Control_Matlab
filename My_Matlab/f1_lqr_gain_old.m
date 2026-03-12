@@ -1,14 +1,14 @@
 %% 输入：系统矩阵 A，B； 权重矩阵 Q，R，S
 %% 输出：反馈增益矩阵 F
 
-function [F] = f1_lqr_gain_old(A, B, Q, R, S)
+function [F] = f1_lqr_gain_old(A, B, Q, R, S,N)
 
     % 计算系统矩阵维度，num_states
     num_states = size(A, 1);
     % 系统终值代价权重矩阵，定义为 P_terminal
     P_terminal = S;
     % 定义最大迭代次数，用于限制程序运行时间
-    max_iterations = 200;
+    max_iterations = N;
     % 初始化矩阵 P_matrix 为0矩阵，后续用于存放计算得到的一系列矩阵 P[k]
     P_matrix = zeros(num_states, num_states * max_iterations);
     % 初始化矩阵 P_matrix 的第一个位置为 P_terminal

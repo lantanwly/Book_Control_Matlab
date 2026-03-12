@@ -30,10 +30,10 @@ Q=[1 0;0 1];
 R=0.1;
 
 %%%系统初始化
-xd=[1;0];
+xd=[0;0];
 d=size(xd,1);
 Ad=eye(d);
-x0=[0;0];u0=0;
+x0=[1;0];u0=0;
 x=x0;u=u0;
 Xa=[x;xd];
 Aa=[A zeros(n,d);zeros(d,n) Ad];
@@ -45,7 +45,7 @@ Ra=R;
 
 %%%记录过程变量
 %步数
-k_steps=200;
+k_steps=100;
 x_history=zeros(n,k_steps);
 u_history=zeros(p,k_steps);
 %插入第一个值
@@ -54,7 +54,7 @@ u_history(:,1)=u;
 %控制区间
 N=k_steps;
 %计算反馈增益F
-[F]=f1_lqr_gain_new(Aa,Ba,Qa,Ra,Sa);
+[F]=f1_lqr_gain_new(Aa,Ba,Qa,Ra,Sa,N);
 f=[1 1]; %P控制
 
 %%%开始循环
